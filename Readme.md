@@ -3,31 +3,44 @@
 A web application to manage employee leave requests with separate dashboards for Admin and Employee roles.
 
 ---
-
 ## Features
 
 ### Admin Dashboard
-
-* View total employees
-* View pending, approved, and rejected leave requests
-* Approve or reject leave requests
-* Add, edit, activate/deactivate employees
-* Manage all employee leave requests
+- View total employees.
+- View pending, approved, and rejected leave requests.
+- Approve or reject leave requests.
+- Add, edit, activate/deactivate employees.
+- View total leave counts per employee.
+- Manage all employee leave requests.
 
 ### Employee Dashboard
-
-* Apply for leave
-* View own leave requests
-* Track status of leave requests (Pending / Approved / Rejected)
+- Apply for leave (From Date, To Date, Reason).
+- View own leave requests and approval status.
+- Real-time notifications when leave requests are approved or rejected.
+- Dashboard showing personal leave summary (pending, approved, rejected).
 
 ### Role-based Login
+- Separate Admin and Employee login.
+- Deactivated employees cannot log in.
+- Admin can reactivate employees.
+- Session-based authentication.
 
-* Admin and Employee roles
-* Deactivated employees cannot login
-* Admin can reactivate employees
+### Leave Management
+- Prevent overlapping leave dates for the same employee.
+- Validate date ranges (FromDate ≤ ToDate).
+- Leave requests default to "Pending" when submitted.
+- Real-time updates to employee dashboard via SignalR.
+
+### Dashboard & UI
+- Admin and Employee dashboards use **Bootstrap card layout** for clear summaries.
+- Consistent and responsive design.
+- Action buttons for quick navigation (Apply Leave, View Requests, Manage Employees).
+
+### Bonus Features
+- **Real-Time Live Dashboard Notifications for both Employee and Admin and:** Implemented with SignalR.
+- Future extensions possible: Audit logging, Export to Excel/PDF, filtering on Admin dashboard.
 
 ---
-
 ## Setup Instructions
 
 ### 1. Clone the Project
