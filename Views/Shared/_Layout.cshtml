@@ -1,0 +1,72 @@
+﻿@{
+    var role = Session["UserRole"] as string;
+    var userName = Session["UserName"] as string;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Employee Leave Management System</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                @Html.ActionLink("ELMS", "Index", "Home", null, new { @class = "navbar-brand" })
+            </div>
+            <div class="navbar-collapse collapse">
+                <ul class="nav navbar-nav">
+                    @if (role == "Admin")
+                    {
+                        <li>@Html.ActionLink("Dashboard", "Dashboard", "Admin")</li>
+                        <li>@Html.ActionLink("Manage Employees", "Employees", "Admin")</li>
+                        <li>@Html.ActionLink("Leave Requests", "LeaveRequests", "Admin")</li>
+                    }
+                    else if (role == "Employee")
+                    {
+                        <li>@Html.ActionLink("Dashboard", "Dashboard", "Employee")</li>
+                        <li>@Html.ActionLink("My Leave Requests", "LeaveRequests", "Employee")</li>
+                        <li>@Html.ActionLink("Apply Leave", "ApplyLeave", "Employee")</li>
+                    }
+                </ul>
+
+                <ul class="nav navbar-nav navbar-right">
+                    @if (Session["UserName"] != null)
+                    {
+                        <li class="navbar-text" style="color:white; padding-top:15px;">
+                            Hello, @userName
+                        </li>
+                        <li>@Html.ActionLink("Logout", "Logout", "Account")</li>
+                    }
+                    else
+                    {
+                        <li>@Html.ActionLink("Login", "Login", "Account")</li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="container body-content" style="margin-top:60px;">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p>&copy; @DateTime.Now.Year - Employee Leave Management System</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,57 @@
+﻿@model List<EmployeeLeaveManagementSystem.Models.User>
+@{
+    ViewBag.Title = "Employees";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<!-- Success / Error Messages -->
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<p>
+    <a href="@Url.Action("AddEmployee", "Admin")" class="btn btn-success mb-3">Add Employee</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-light">
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Active</th>
+            <th>Total Leaves</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var emp in Model)
+        {
+            var leaveCount = emp.LeaveRequests?.Count ?? 0; // safer null handling
+            <tr>
+                <td>@emp.Name</td>
+                <td>@emp.Email</td>
+                <td>@(emp.IsActive ? "Yes" : "No")</td>
+                <td>@leaveCount</td>
+                <td>
+                    @Html.ActionLink("Edit", "EditEmployee", new { id = emp.Id }, new { @class = "btn btn-sm btn-primary me-1" })
+
+                    @if (emp.IsActive)
+                    {
+                        @Html.ActionLink("Deactivate", "ToggleActiveEmployee", new { id = emp.Id }, new { @class = "btn btn-sm btn-danger" })
+                    }
+                    else
+                    {
+                        @Html.ActionLink("Activate", "ToggleActiveEmployee", new { id = emp.Id }, new { @class = "btn btn-sm btn-success" })
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

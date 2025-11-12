@@ -1,0 +1,41 @@
+﻿@model List<EmployeeLeaveManagementSystem.Models.LeaveRequest>
+@{
+    ViewBag.Title = "Leave Requests";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>Employee Name</th>
+            <th>From Date</th>
+            <th>To Date</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var leave in Model)
+        {
+        <tr>
+            <td>@leave.User.Name</td>
+            <td>@leave.FromDate.ToShortDateString()</td>
+            <td>@leave.ToDate.ToShortDateString()</td>
+            <td>@leave.Reason</td>
+            <td>@leave.Status</td>
+            <td>
+                @if (leave.Status == "Pending")
+                {
+                    @Html.ActionLink("Approve", "Approve", new { id = leave.Id }, new { @class = "btn btn-sm btn-success", style = "margin-right:5px;" })
+                    @Html.ActionLink("Reject", "Reject", new { id = leave.Id }, new { @class = "btn btn-sm btn-danger" })
+                }
+            </td>
+
+
+        </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,36 @@
+﻿@model List<EmployeeLeaveManagementSystem.Models.LeaveRequest>
+
+@{
+    ViewBag.Title = "My Leave Requests";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>From Date</th>
+            <th>To Date</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Request Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var leave in Model)
+        {
+            <tr>
+                <td>@leave.FromDate.ToShortDateString()</td>
+                <td>@leave.ToDate.ToShortDateString()</td>
+                <td>@leave.Reason</td>
+                <td>@leave.Status</td>
+                <td>@leave.RequestDate.ToShortDateString()</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p>
+    <a href="/Employee/ApplyLeave" class="btn btn-success">Apply for New Leave</a>
+</p>

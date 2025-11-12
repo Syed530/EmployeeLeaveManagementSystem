@@ -1,0 +1,110 @@
+﻿@{
+    ViewBag.Title = "Employee Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background: #fefcfb;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .dashboard-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+        margin-top: 30px;
+    }
+
+    .card {
+        flex: 1 1 250px;
+        max-width: 300px;
+        padding: 1.5rem;
+        border-radius: 15px;
+        text-align: center;
+        background: #ffffff;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+    .border-pending {
+        border-top: 5px solid #f6c90e;
+    }
+
+    .border-approved {
+        border-top: 5px solid #4caf50;
+    }
+
+    .border-rejected {
+        border-top: 5px solid #f44336;
+    }
+
+    .display-4 {
+        font-size: 2.5rem;
+        margin: 10px 0;
+        font-weight: bold;
+    }
+
+    .btn-custom {
+        border-radius: 50px;
+        padding: 0.5rem 1.5rem;
+        font-weight: bold;
+        margin: 0 5px;
+    }
+</style>
+
+<h2>Welcome, <strong>@Session["UserName"]</strong>!</h2>
+
+<div class="dashboard-row">
+    <div class="card border-pending">
+        <h5>Pending Leaves</h5>
+        <p class="display-4" id="pendingCount">@((int?)ViewBag.PendingLeaves ?? 0)</p>
+        <a href="/Employee/LeaveRequests" class="btn btn-warning btn-sm">View Requests</a>
+    </div>
+
+    <div class="card border-approved">
+        <h5>Approved Leaves</h5>
+        <p class="display-4" id="approvedCount">@((int?)ViewBag.ApprovedLeaves ?? 0)</p>
+        <a href="/Employee/LeaveRequests" class="btn btn-success btn-sm">View Requests</a>
+    </div>
+
+    <div class="card border-rejected">
+        <h5>Rejected Leaves</h5>
+        <p class="display-4" id="rejectedCount">@((int?)ViewBag.RejectedLeaves ?? 0)</p>
+        <a href="/Employee/LeaveRequests" class="btn btn-danger btn-sm">View Requests</a>
+    </div>
+</div>
+
+<div class="text-center" style="margin-top: 50px;">
+    <a href="/Employee/ApplyLeave" class="btn btn-primary btn-custom">Apply for Leave</a>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/jquery-3.6.0.min.js"></script>
+    <script src="~/Scripts/jquery.signalR-2.4.2.min.js"></script>
+    <script src="/signalr/hubs"></script>
+
+    <script type="text/javascript">
+        $(function () {
+            var leaveHub = $.connection.leaveHub;
+
+            // Update counts live
+            leaveHub.client.updateLeaveCounts = function (pending, approved, rejected) {
+                $('#pendingCount').text(pending);
+                $('#approvedCount').text(approved);
+                $('#rejectedCount').text(rejected);
+            };
+
+            // Start SignalR connection
+            $.connection.hub.start().done(function () {
+                console.log("Connected to SignalR hub!");
+            });
+        });
+    </script>
+}
